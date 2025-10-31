@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saarthi - Compare Prices Instantly</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body onload="initLanguage(); initVoiceSearch();">
+    <!-- Sidebar Menu -->
+    <div id="sidebarMenu" class="sidebar-menu">
+        <div class="sidebar-header">
+            <div class="nav-logo">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <span>Saarthi</span>
+            </div>
+            <button class="close-sidebar" onclick="toggleSidebar()">×</button>
+        </div>
+        
+        <div class="sidebar-menu-items">
+            <div class="language-selector">
+                <label>🌐 Language / भाषा:</label>
+                <select id="languageSelect" onchange="setLanguage(this.value)">
+                    <option value="en">English</option>
+                    <option value="hi">हिंदी (Hindi)</option>
+                    <option value="mr">मराठी (Marathi)</option>
+                </select>
+            </div>
+            <a href="index.html" class="menu-item active">
+                <span class="menu-icon">🏠</span>
+                <span data-i18n="home">Home</span>
+            </a>
+            <a href="search-results.html" class="menu-item">
+                <span class="menu-icon">🔍</span>
+                <span data-i18n="searchProducts">Search Products</span>
+            </a>
+            <a href="#" class="menu-item" onclick="showCategory('Electronics')">
+                <span class="menu-icon">📱</span>
+                <span data-i18n="electronics">Electronics</span>
+            </a>
+            <a href="#" class="menu-item" onclick="showCategory('Fashion')">
+                <span class="menu-icon">👕</span>
+                <span data-i18n="fashion">Fashion & Clothing</span>
+            </a>
+            <a href="#" class="menu-item" onclick="showCategory('Beauty')">
+                <span class="menu-icon">💄</span>
+                <span>Beauty & Cosmetics</span>
+            </a>
+            <a href="#" class="menu-item" onclick="showCategory('Appliances')">
+                <span class="menu-icon">🏠</span>
+                <span data-i18n="appliances">Home & Appliances</span>
+            </a>
+            <a href="#" class="menu-item" onclick="showCategory('Books')">
+                <span class="menu-icon">📚</span>
+                <span data-i18n="books">Books & Media</span>
+            </a>
+            <a href="#" class="menu-item">
+                <span class="menu-icon">📊</span>
+                <span data-i18n="priceTrends">Price Trends</span>
+            </a>
+            <a href="#" class="menu-item">
+                <span class="menu-icon">🔔</span>
+                <span data-i18n="myAlerts">My Price Alerts</span>
+            </a>
+            <a href="#" class="menu-item">
+                <span class="menu-icon">⭐</span>
+                <span data-i18n="dealsOffers">Deals & Offers</span>
+            </a>
+            <a href="#" class="menu-item">
+                <span class="menu-icon">📈</span>
+                <span data-i18n="compareHistory">Compare History</span>
+            </a>
+            <a href="#" class="menu-item">
+                <span class="menu-icon">❓</span>
+                <span data-i18n="helpSupport">Help & Support</span>
+            </a>
+        </div>
+        
+        <div class="sidebar-footer">
+            <div id="userInfo" class="user-info" style="display: none;">
+                <div class="user-avatar">👤</div>
+                <div class="user-details">
+                    <div id="userName" class="user-name"></div>
+                    <div id="userEmail" class="user-email"></div>
+                </div>
+                <button onclick="logout()" class="logout-btn">Logout</button>
+            </div>
+            <div id="guestInfo" class="guest-info">
+                <p>Sign in to access all features</p>
+                <button onclick="showLoginModal()" class="sidebar-login-btn">Login / Sign Up</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Overlay -->
+    <div id="overlay" class="overlay" onclick="toggleSidebar()"></div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <button class="menu-toggle" onclick="toggleSidebar()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <div class="nav-logo">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <span>Saarthi</span>
+            </div>
+            
+            <div class="nav-search">
+                <input type="text" id="mainSearchInput" placeholder="Search products to compare prices...">
+                <button class="voice-search-btn" onclick="startVoiceSearch()" title="Voice Search">
+                    🎤
+                </button>
+                <button class="search-btn" onclick="performSearch()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                </button>
+            </div>
+            
+            <div class="nav-actions">
+                <button class="login-btn" onclick="showLoginModal()">Login / Profile</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Compare Prices Instantly</h1>
+            <p class="hero-subtitle">Find the best deals across Amazon, Flipkart, Myntra and more</p>
+            
+            <div class="hero-search">
+                <input type="text" id="heroSearchInput" placeholder="Search for products..." onkeypress="handleHeroSearch(event)">
+                <button class="voice-search-btn" onclick="startVoiceSearch()" title="Voice Search">🎤</button>
+                <button onclick="performSearch()">Search</button>
+            </div>
+            
+            <div class="popular-searches">
+                <span class="popular-label">Popular:</span>
+                <a href="#" onclick="quickSearch('iPhone 15')">iPhone 15</a>
+                <a href="#" onclick="quickSearch('Samsung TV')">Samsung TV</a>
+                <a href="#" onclick="quickSearch('Laptop')">Laptop</a>
+                <a href="#" onclick="quickSearch('Headphones')">Headphones</a>
+                <a href="#" onclick="quickSearch('Lakmé Foundation')">Lakmé Foundation</a>
+                <a href="#" onclick="quickSearch('Maybelline Lipstick')">Maybelline Lipstick</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="features-container">
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Instant Comparison</h3>
+                <p>Compare prices from multiple e-commerce platforms in real-time</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Price History</h3>
+                <p>Track price trends and get the best deal timing</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔔</div>
+                <h3>Price Alerts</h3>
+                <p>Set alerts and never miss a great deal</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <h3>Smart Filters</h3>
+                <p>Filter by price, brand, rating and more</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeLoginModal()">&times;</span>
+            <div id="loginTab" class="auth-form">
+                <h2>Login to Saarthi</h2>
+                <form id="loginForm" onsubmit="handleLogin(event)">
+                    <input type="email" id="loginEmail" placeholder="Email" required>
+                    <input type="password" id="loginPassword" placeholder="Password" required>
+                    <button type="submit" class="btn-primary">Login</button>
+                </form>
+                <p class="modal-footer">Don't have an account? <a href="#" onclick="showSignupForm()">Sign up</a></p>
+            </div>
+            
+            <div id="signupTab" class="auth-form" style="display: none;">
+                <h2>Create Account</h2>
+                <form id="signupForm" onsubmit="handleSignup(event)">
+                    <input type="text" id="signupName" placeholder="Full Name" required>
+                    <input type="email" id="signupEmail" placeholder="Email" required>
+                    <input type="password" id="signupPassword" placeholder="Password" required>
+                    <input type="tel" id="signupPhone" placeholder="Phone Number" required>
+                    <button type="submit" class="btn-primary">Sign Up</button>
+                </form>
+                <p class="modal-footer">Already have an account? <a href="#" onclick="showLoginForm()">Login</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Bot Chat Widget -->
+    <div id="aiBotWidget" class="ai-bot-widget">
+        <div id="aiChatButton" class="ai-chat-button" onclick="toggleAiChat()">
+            🤖 AI Price Predictor
+        </div>
+        <div id="aiChatBox" class="ai-chat-box">
+            <div class="ai-chat-header">
+                <h3>💰 AI Price Predictor</h3>
+                <button onclick="toggleAiChat()" class="close-chat">×</button>
+            </div>
+            <div id="aiChatMessages" class="ai-chat-messages">
+                <div class="ai-message bot-message">
+                    👋 Hi! I'm your AI Price Predictor. Ask me about future price predictions!
+                </div>
+            </div>
+            <div class="ai-chat-input">
+                <input type="text" id="aiChatInput" placeholder="Ask about price predictions..." onkeypress="handleAiChatInput(event)">
+                <button onclick="sendAiMessage()">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="translations.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
+

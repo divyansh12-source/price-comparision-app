@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details - Saarthi</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Sidebar Menu -->
+    <div id="sidebarMenu" class="sidebar-menu">
+        <div class="sidebar-header">
+            <div class="nav-logo">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <span>Saarthi</span>
+            </div>
+            <button class="close-sidebar" onclick="toggleSidebar()">×</button>
+        </div>
+        
+        <div class="sidebar-menu-items">
+            <a href="index.html" class="menu-item">
+                <span class="menu-icon">🏠</span>
+                <span>Home</span>
+            </a>
+            <a href="search-results.html" class="menu-item">
+                <span class="menu-icon">🔍</span>
+                <span>Search Products</span>
+            </a>
+            <a href="#" class="menu-item" onclick="showCategory('Electronics')">
+                <span class="menu-icon">📱</span>
+                <span>Electronics</span>
+            </a>
+            <a href="#" class="menu-item" onclick="showCategory('Fashion')">
+                <span class="menu-icon">👕</span>
+                <span>Fashion & Clothing</span>
+            </a>
+            <a href="#" class="menu-item" onclick="showCategory('Appliances')">
+                <span class="menu-icon">🏠</span>
+                <span>Home & Appliances</span>
+            </a>
+            <a href="#" class="menu-item" onclick="showCategory('Books')">
+                <span class="menu-icon">📚</span>
+                <span>Books & Media</span>
+            </a>
+            <a href="#" class="menu-item">
+                <span class="menu-icon">📊</span>
+                <span>Price Trends</span>
+            </a>
+            <a href="#" class="menu-item">
+                <span class="menu-icon">🔔</span>
+                <span>My Price Alerts</span>
+            </a>
+            <a href="#" class="menu-item">
+                <span class="menu-icon">⭐</span>
+                <span>Deals & Offers</span>
+            </a>
+            <a href="#" class="menu-item">
+                <span class="menu-icon">📈</span>
+                <span>Compare History</span>
+            </a>
+            <a href="#" class="menu-item">
+                <span class="menu-icon">❓</span>
+                <span>Help & Support</span>
+            </a>
+        </div>
+        
+        <div class="sidebar-footer">
+            <div id="userInfo" class="user-info" style="display: none;">
+                <div class="user-avatar">👤</div>
+                <div class="user-details">
+                    <div id="userName" class="user-name"></div>
+                    <div id="userEmail" class="user-email"></div>
+                </div>
+                <button onclick="logout()" class="logout-btn">Logout</button>
+            </div>
+            <div id="guestInfo" class="guest-info">
+                <p>Sign in to access all features</p>
+                <button onclick="showLoginModal()" class="sidebar-login-btn">Login / Sign Up</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Overlay -->
+    <div id="overlay" class="overlay" onclick="toggleSidebar()"></div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <button class="menu-toggle" onclick="toggleSidebar()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <div class="nav-logo">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <a href="index.html" style="color: inherit; text-decoration: none;"><span>Saarthi</span></a>
+            </div>
+            
+            <div class="nav-search">
+                <input type="text" id="mainSearchInput" placeholder="Search products...">
+                <button class="search-btn" onclick="performSearch()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                </button>
+            </div>
+            
+            <div class="nav-actions">
+                <button class="login-btn" onclick="showLoginModal()">Login / Profile</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="product-details-container">
+        <!-- Breadcrumb -->
+        <div class="breadcrumb">
+            <a href="index.html">Home</a> > 
+            <a href="search-results.html">Search</a> > 
+            <span>Product Details</span>
+        </div>
+
+        <div class="product-main">
+            <!-- Product Image -->
+            <div class="product-image-section">
+                <div class="main-image">
+                    <img id="productMainImage" src="https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=600&h=600&fit=crop" alt="Product">
+                </div>
+                <div class="thumbnail-images">
+                    <img src="https://images.unsplash.com/photo-1610945366592-ae3a5e70d4fe?w=200&h=200&fit=crop" alt="Thumb 1" onclick="changeImage(this.src)">
+                    <img src="https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=200&h=200&fit=crop" alt="Thumb 2" onclick="changeImage(this.src)">
+                    <img src="https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=200&h=200&fit=crop" alt="Thumb 3" onclick="changeImage(this.src)">
+                </div>
+            </div>
+
+            <!-- Product Info -->
+            <div class="product-info-section">
+                <h1 id="productName">Samsung Galaxy S24 Ultra 512GB</h1>
+                <div class="rating">
+                    <span class="stars">★★★★★</span>
+                    <span class="rating-text">4.8 (2,456 reviews)</span>
+                </div>
+
+                <!-- Price Comparison -->
+                <div class="price-comparison">
+                    <h3>Price Comparison</h3>
+                    <div class="platform-prices">
+                        <div class="platform-price lowest">
+                            <div class="platform-logo">🛒</div>
+                            <div class="platform-name">Amazon</div>
+                            <div class="price">₹94,999</div>
+                            <a href="#" target="_blank" class="buy-btn">Buy Now</a>
+                        </div>
+                        <div class="platform-price highest">
+                            <div class="platform-logo">🛒</div>
+                            <div class="platform-name">Flipkart</div>
+                            <div class="price">₹1,05,999</div>
+                            <a href="#" target="_blank" class="buy-btn">Buy Now</a>
+                        </div>
+                        <div class="platform-price">
+                            <div class="platform-logo">🛒</div>
+                            <div class="platform-name">Myntra</div>
+                            <div class="price">₹98,999</div>
+                            <a href="#" target="_blank" class="buy-btn">Buy Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Key Features -->
+                <div class="key-features">
+                    <h3>Key Features</h3>
+                    <ul>
+                        <li>📱 6.8" Dynamic AMOLED Display</li>
+                        <li>📸 200MP Quad Camera System</li>
+                        <li>🔋 5000mAh Battery</li>
+                        <li>⚡ Snapdragon 8 Gen 3 Processor</li>
+                        <li>🎨 Premium Titanium Design</li>
+                        <li>💾 512GB Storage, 12GB RAM</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Price History Chart -->
+        <div class="price-history-section">
+            <h2>Price History</h2>
+            <div class="chart-container">
+                <canvas id="priceChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Price Alert Section -->
+        <div class="price-alert-section">
+            <div class="alert-box">
+                <div class="alert-icon">🔔</div>
+                <div class="alert-content">
+                    <h3>Price Alert</h3>
+                    <p>Get notified when price drops below your target</p>
+                    <div class="alert-inputs">
+                        <input type="number" id="targetPrice" placeholder="Target price (e.g., 90000)" min="0">
+                        <button class="btn-primary" onclick="setPriceAlert()">Set Price Alert</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Related Products -->
+        <div class="related-products">
+            <h2>Similar Products</h2>
+            <div class="product-grid-small">
+                <div class="product-card-small">
+                    <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&h=400&fit=crop" alt="Product">
+                    <h4>OnePlus 12 Pro</h4>
+                    <div class="price-small">From ₹79,999</div>
+                    <a href="product-details.html" class="btn-small">View</a>
+                </div>
+                <div class="product-card-small">
+                    <img src="https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=400&h=400&fit=crop" alt="Product">
+                    <h4>Apple iPhone 15 Pro</h4>
+                    <div class="price-small">From ₹1,34,900</div>
+                    <a href="product-details.html" class="btn-small">View</a>
+                </div>
+                <div class="product-card-small">
+                    <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&h=400&fit=crop" alt="Product">
+                    <h4>Google Pixel 8 Pro</h4>
+                    <div class="price-small">From ₹92,999</div>
+                    <a href="product-details.html" class="btn-small">View</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeLoginModal()">&times;</span>
+            <div id="loginTab" class="auth-form">
+                <h2>Login to Saarthi</h2>
+                <form id="loginForm" onsubmit="handleLogin(event)">
+                    <input type="email" id="loginEmail" placeholder="Email" required>
+                    <input type="password" id="loginPassword" placeholder="Password" required>
+                    <button type="submit" class="btn-primary">Login</button>
+                </form>
+                <p class="modal-footer">Don't have an account? <a href="#" onclick="showSignupForm()">Sign up</a></p>
+            </div>
+            
+            <div id="signupTab" class="auth-form" style="display: none;">
+                <h2>Create Account</h2>
+                <form id="signupForm" onsubmit="handleSignup(event)">
+                    <input type="text" id="signupName" placeholder="Full Name" required>
+                    <input type="email" id="signupEmail" placeholder="Email" required>
+                    <input type="password" id="signupPassword" placeholder="Password" required>
+                    <input type="tel" id="signupPhone" placeholder="Phone Number" required>
+                    <button type="submit" class="btn-primary">Sign Up</button>
+                </form>
+                <p class="modal-footer">Already have an account? <a href="#" onclick="showLoginForm()">Login</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Bot Chat Widget -->
+    <div id="aiBotWidget" class="ai-bot-widget">
+        <div id="aiChatButton" class="ai-chat-button" onclick="toggleAiChat()">
+            🤖 AI Price Predictor
+        </div>
+        <div id="aiChatBox" class="ai-chat-box">
+            <div class="ai-chat-header">
+                <h3>💰 AI Price Predictor</h3>
+                <button onclick="toggleAiChat()" class="close-chat">×</button>
+            </div>
+            <div id="aiChatMessages" class="ai-chat-messages">
+                <div class="ai-message bot-message">
+                    👋 Hi! I'm your AI Price Predictor. Ask me about future price predictions!
+                </div>
+            </div>
+            <div class="ai-chat-input">
+                <input type="text" id="aiChatInput" placeholder="Ask about price predictions..." onkeypress="handleAiChatInput(event)">
+                <button onclick="sendAiMessage()">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+

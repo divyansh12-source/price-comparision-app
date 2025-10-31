@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Results - Saarthi</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Sidebar Menu -->
+    <div id="sidebarMenu" class="sidebar-menu">
+        <div class="sidebar-header">
+            <div class="nav-logo">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <span>Saarthi</span>
+            </div>
+            <button class="close-sidebar" onclick="toggleSidebar()">×</button>
+        </div>
+        
+        <div class="sidebar-menu-items">
+            <a href="index.html" class="menu-item">
+                <span class="menu-icon">🏠</span>
+                <span>Home</span>
+            </a>
+            <a href="search-results.html" class="menu-item active">
+                <span class="menu-icon">🔍</span>
+                <span>Search Products</span>
+            </a>
+            <a href="#" class="menu-item" onclick="showCategory('Electronics')">
+                <span class="menu-icon">📱</span>
+                <span>Electronics</span>
+            </a>
+            <a href="#" class="menu-item" onclick="showCategory('Fashion')">
+                <span class="menu-icon">👕</span>
+                <span>Fashion & Clothing</span>
+            </a>
+            <a href="#" class="menu-item" onclick="showCategory('Appliances')">
+                <span class="menu-icon">🏠</span>
+                <span>Home & Appliances</span>
+            </a>
+            <a href="#" class="menu-item" onclick="showCategory('Books')">
+                <span class="menu-icon">📚</span>
+                <span>Books & Media</span>
+            </a>
+            <a href="#" class="menu-item">
+                <span class="menu-icon">📊</span>
+                <span>Price Trends</span>
+            </a>
+            <a href="#" class="menu-item">
+                <span class="menu-icon">🔔</span>
+                <span>My Price Alerts</span>
+            </a>
+            <a href="#" class="menu-item">
+                <span class="menu-icon">⭐</span>
+                <span>Deals & Offers</span>
+            </a>
+            <a href="#" class="menu-item">
+                <span class="menu-icon">📈</span>
+                <span>Compare History</span>
+            </a>
+            <a href="#" class="menu-item">
+                <span class="menu-icon">❓</span>
+                <span>Help & Support</span>
+            </a>
+        </div>
+        
+        <div class="sidebar-footer">
+            <div id="userInfo" class="user-info" style="display: none;">
+                <div class="user-avatar">👤</div>
+                <div class="user-details">
+                    <div id="userName" class="user-name"></div>
+                    <div id="userEmail" class="user-email"></div>
+                </div>
+                <button onclick="logout()" class="logout-btn">Logout</button>
+            </div>
+            <div id="guestInfo" class="guest-info">
+                <p>Sign in to access all features</p>
+                <button onclick="showLoginModal()" class="sidebar-login-btn">Login / Sign Up</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Overlay -->
+    <div id="overlay" class="overlay" onclick="toggleSidebar()"></div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <button class="menu-toggle" onclick="toggleSidebar()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <div class="nav-logo">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <a href="index.html" style="color: inherit; text-decoration: none;"><span>Saarthi</span></a>
+            </div>
+            
+            <div class="nav-search">
+                <input type="text" id="mainSearchInput" placeholder="Search products...">
+                <button class="search-btn" onclick="performSearch()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                </button>
+            </div>
+            
+            <div class="nav-actions">
+                <button class="login-btn" onclick="showLoginModal()">Login / Profile</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="results-container">
+        <!-- Sidebar Filters -->
+        <aside class="filters-sidebar">
+            <h3>Filters</h3>
+            
+            <div class="filter-group">
+                <h4>Price Range</h4>
+                <div class="price-range">
+                    <input type="range" min="0" max="100000" value="50000" id="priceSlider">
+                    <div class="price-inputs">
+                        <input type="number" id="minPrice" value="0" placeholder="Min">
+                        <span>-</span>
+                        <input type="number" id="maxPrice" value="100000" placeholder="Max">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="filter-group">
+                <h4>Brand</h4>
+                <label><input type="checkbox" value="Samsung"> Samsung</label>
+                <label><input type="checkbox" value="Apple"> Apple</label>
+                <label><input type="checkbox" value="Sony"> Sony</label>
+                <label><input type="checkbox" value="LG"> LG</label>
+                <label><input type="checkbox" value="OnePlus"> OnePlus</label>
+                <label><input type="checkbox" value="Lakmé"> Lakmé</label>
+                <label><input type="checkbox" value="Maybelline"> Maybelline</label>
+                <label><input type="checkbox" value="Plum"> Plum</label>
+                <label><input type="checkbox" value="Sugar"> Sugar</label>
+                <label><input type="checkbox" value="L'Oréal"> L'Oréal</label>
+                <label><input type="checkbox" value="Himalaya"> Himalaya</label>
+                <label><input type="checkbox" value="Colorbar"> Colorbar</label>
+                <label><input type="checkbox" value="Dove"> Dove</label>
+            </div>
+            
+            <div class="filter-group">
+                <h4>Platform</h4>
+                <label><input type="checkbox" value="Amazon"> Amazon</label>
+                <label><input type="checkbox" value="Flipkart"> Flipkart</label>
+                <label><input type="checkbox" value="Myntra"> Myntra</label>
+                <label><input type="checkbox" value="Tata CLiQ"> Tata CLiQ</label>
+                <label><input type="checkbox" value="Nykaa"> Nykaa (Beauty)</label>
+                <label><input type="checkbox" value="Purplle"> Purplle (Beauty)</label>
+                <label><input type="checkbox" value="Croma"> Croma</label>
+                <label><input type="checkbox" value="Reliance Digital"> Reliance Digital</label>
+                <label><input type="checkbox" value="Vijay Sales"> Vijay Sales</label>
+                <label><input type="checkbox" value="Snapdeal"> Snapdeal</label>
+                <label><input type="checkbox" value="ShopClues"> ShopClues</label>
+            </div>
+            
+            <div class="filter-group">
+                <h4>Rating</h4>
+                <label><input type="radio" name="rating" value="4"> 4+ Stars</label>
+                <label><input type="radio" name="rating" value="3"> 3+ Stars</label>
+                <label><input type="radio" name="rating" value="2"> 2+ Stars</label>
+            </div>
+            
+            <button class="btn-primary" onclick="applyFilters()">Apply Filters</button>
+            <button class="btn-secondary" onclick="clearFilters()">Clear All</button>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="results-main">
+            <div class="results-header">
+                <h2 id="resultsTitle">Search Results</h2>
+                <div class="view-toggle">
+                    <button class="view-btn active" onclick="setGridView()">Grid</button>
+                    <button class="view-btn" onclick="setListView()">List</button>
+                </div>
+            </div>
+
+            <div id="productGrid" class="product-grid">
+                <!-- Product Cards will be generated by JavaScript -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeLoginModal()">&times;</span>
+            <div id="loginTab" class="auth-form">
+                <h2>Login to Saarthi</h2>
+                <form id="loginForm" onsubmit="handleLogin(event)">
+                    <input type="email" id="loginEmail" placeholder="Email" required>
+                    <input type="password" id="loginPassword" placeholder="Password" required>
+                    <button type="submit" class="btn-primary">Login</button>
+                </form>
+                <p class="modal-footer">Don't have an account? <a href="#" onclick="showSignupForm()">Sign up</a></p>
+            </div>
+            
+            <div id="signupTab" class="auth-form" style="display: none;">
+                <h2>Create Account</h2>
+                <form id="signupForm" onsubmit="handleSignup(event)">
+                    <input type="text" id="signupName" placeholder="Full Name" required>
+                    <input type="email" id="signupEmail" placeholder="Email" required>
+                    <input type="password" id="signupPassword" placeholder="Password" required>
+                    <input type="tel" id="signupPhone" placeholder="Phone Number" required>
+                    <button type="submit" class="btn-primary">Sign Up</button>
+                </form>
+                <p class="modal-footer">Already have an account? <a href="#" onclick="showLoginForm()">Login</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Bot Chat Widget -->
+    <div id="aiBotWidget" class="ai-bot-widget">
+        <div id="aiChatButton" class="ai-chat-button" onclick="toggleAiChat()">
+            🤖 AI Price Predictor
+        </div>
+        <div id="aiChatBox" class="ai-chat-box">
+            <div class="ai-chat-header">
+                <h3>💰 AI Price Predictor</h3>
+                <button onclick="toggleAiChat()" class="close-chat">×</button>
+            </div>
+            <div id="aiChatMessages" class="ai-chat-messages">
+                <div class="ai-message bot-message">
+                    👋 Hi! I'm your AI Price Predictor. Ask me about future price predictions!
+                </div>
+            </div>
+            <div class="ai-chat-input">
+                <input type="text" id="aiChatInput" placeholder="Ask about price predictions..." onkeypress="handleAiChatInput(event)">
+                <button onclick="sendAiMessage()">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
